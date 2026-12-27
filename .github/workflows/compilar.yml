@@ -44,6 +44,17 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/Escaner3D.app Payload/
           zip -qry Escaner3D.ipa Payload
 
+      - name: Revisar el .ipa
+        run: |
+          APP=Payload/Escaner3D.app
+          lipo -info "$APP/Escaner3D"
+          for clave in CFBundleIdentifier CFBundleDisplayName CFBundleShortVersionString MinimumOSVersion NSCameraUsageDescription UIFileSharingEnabled; do
+            echo "$clave = $(/usr/libexec/PlistBuddy -c "Print :$clave" "$APP/Info.plist")"
+          done
+          test -f "$APP/Assets.car"
+          unzip -tq Escaner3D.ipa
+          ls -l Escaner3D.ipa
+
       - uses: actions/upload-artifact@v4
         with:
           name: Escaner3D
