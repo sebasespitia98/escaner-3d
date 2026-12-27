@@ -1,0 +1,7 @@
+Escaner3D.xcodeproj/
+Escaner3D/Info.plist
+build/
+Payload/
+*.ipa
+*.log
+.DS_Store
