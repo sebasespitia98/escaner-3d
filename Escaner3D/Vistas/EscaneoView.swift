@@ -1,3 +1,4 @@
+import RealityKit
 import SwiftUI
 
 /// Pantalla completa que acompaña el escaneo de principio a fin.

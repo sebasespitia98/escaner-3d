@@ -1,6 +1,7 @@
 import AVFoundation
 import Observation
 import RealityKit
+import SwiftUI
 
 /// Lleva un escaneo desde la cámara hasta el modelo terminado.
 @MainActor
